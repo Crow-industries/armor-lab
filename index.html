@@ -5,156 +5,234 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ARMOR LAB</title>
+
   <link rel="stylesheet" href="./style.css">
-</head>
-<body>
-  <div id="app">
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-mark">AL</div>
-        <div>
-          <h1>ARMOR LAB</h1>
-          <p>ARMORED VEHICLE TEST ENVIRONMENT</p>
-        </div>
-      </div>
-      <div class="status">
-        <span class="status-dot"></span>
-        SYSTEM ONLINE
-      </div>
-    </header>
 
-    <main class="main-layout">
-      <aside class="panel">
-        <div class="panel-heading">
-          <span>VEHICLE</span><span class="panel-number">01</span>
-        </div>
-
-        <div class="section">
-          <label>TEST PLATFORM</label>
-          <div class="vehicle-card selected">
-            <div class="vehicle-icon">▰</div>
-            <div>
-              <strong>AL-01 TEST CHASSIS</strong>
-              <small>Experimental platform</small>
-            </div>
-          </div>
-        </div>
-
-        <div class="section">
-          <label>CONFIGURATION</label>
-          <div class="data-row"><span>Platform</span><span>Tracked</span></div>
-          <div class="data-row"><span>Turret</span><span>Rotatable</span></div>
-          <div class="data-row"><span>Test status</span><span class="green">Ready</span></div>
-        </div>
-
-        <div class="section">
-          <label>VIEW CONTROLS</label>
-          <div class="control-hint"><span>LEFT MOUSE</span><span>Rotate view</span></div>
-          <div class="control-hint"><span>SCROLL</span><span>Zoom</span></div>
-          <div class="control-hint"><span>CLICK MODEL</span><span>Select surface</span></div>
-        </div>
-
-        <div class="section">
-          <label>SELECTED SURFACE</label>
-          <div class="selected-surface" id="surfaceDisplay">No surface selected</div>
-        </div>
-
-        <div class="section">
-          <label>TEST NOTES</label>
-          <p class="note">
-            Experimental visual testing platform. Surface selection
-            and marker placement are currently prototype features.
-          </p>
-        </div>
-      </aside>
-
-      <section class="viewport-panel">
-        <div class="viewport-top">
-          <div class="viewport-title">
-            <span class="live-indicator"></span>
-            <span>TEST RANGE / VIEW 01</span>
-          </div>
-          <div class="view-badge">3D VIEW</div>
-        </div>
-
-        <div id="viewport"></div>
-
-        <div class="viewport-overlay">
-          <div class="overlay-label">
-            <small>PLATFORM ID</small><strong>AL-01</strong>
-          </div>
-          <div class="overlay-label">
-            <small>ENVIRONMENT</small><strong>TEST RANGE</strong>
-          </div>
-        </div>
-
-        <div class="viewport-bottom">
-          <span>INTERACTIVE MODEL</span>
-          <span id="coordinateDisplay">SURFACE: NONE</span>
-        </div>
-      </section>
-
-      <aside class="panel">
-        <div class="panel-heading">
-          <span>TEST CONTROL</span><span class="panel-number">02</span>
-        </div>
-
-        <div class="section">
-          <label>TEST SESSION</label>
-          <div class="session-card">
-            <div class="session-icon">◈</div>
-            <div>
-              <strong>Surface inspection</strong>
-              <small>Interactive model mode</small>
-            </div>
-          </div>
-        </div>
-
-        <div class="section">
-          <label>TEST POINT</label>
-          <div class="data-row"><span>Selected region</span><span id="testPoint">None</span></div>
-          <div class="data-row"><span>Selection status</span><span id="selectionStatus">Waiting</span></div>
-        </div>
-
-        <div class="section">
-          <label>VISUAL TEST</label>
-          <button class="action-button" id="impactButton">◈ PLACE TEST MARKER</button>
-          <button class="secondary-button" id="clearButton">CLEAR MARKERS</button>
-        </div>
-
-        <div class="section">
-          <label>SESSION LOG</label>
-          <div id="log" class="log">
-            <div class="log-entry">
-              <span class="log-time">SYSTEM</span>
-              <span>Test environment initialized.</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="section">
-          <label>SESSION STATUS</label>
-          <div class="status-box">
-            <span class="status-dot"></span>
-            <span id="sessionStatus">Awaiting interaction</span>
-          </div>
-        </div>
-      </aside>
-    </main>
-
-    <footer class="footer">
-      <span>ARMOR LAB <span class="muted">/ DEVELOPMENT BUILD 0.1</span></span>
-      <span>3D ENGINE <span class="green">ACTIVE</span></span>
-    </footer>
-  </div>
-
+  <!-- Three.js module resolver -->
   <script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
   }
-}
-</script>
+  </script>
+</head>
+
+<body>
+<div id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">AL</div>
+      <div>
+        <h1>ARMOR LAB</h1>
+        <p>ARMORED VEHICLE TEST ENVIRONMENT</p>
+      </div>
+    </div>
+
+    <div class="status">
+      <span class="status-dot"></span>
+      SYSTEM ONLINE
+    </div>
+  </header>
+
+  <main class="main-layout">
+
+    <!-- LEFT PANEL -->
+    <aside class="panel left-panel">
+
+      <div class="panel-heading">
+        <span>VEHICLE</span>
+        <span class="panel-number">01</span>
+      </div>
+
+      <div class="section">
+        <label>TEST PLATFORM</label>
+
+        <div class="vehicle-card selected">
+          <div class="vehicle-icon">▰</div>
+          <div>
+            <strong>AL-01 TEST CHASSIS</strong>
+            <small>Experimental platform</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <label>CONFIGURATION</label>
+
+        <div class="data-row">
+          <span>Platform</span>
+          <span>Tracked</span>
+        </div>
+
+        <div class="data-row">
+          <span>Turret</span>
+          <span>Rotatable</span>
+        </div>
+
+        <div class="data-row">
+          <span>Test status</span>
+          <span class="green">Ready</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <label>VIEW CONTROLS</label>
+
+        <div class="control-hint">
+          <span>LEFT MOUSE</span>
+          <span>Rotate view</span>
+        </div>
+
+        <div class="control-hint">
+          <span>SCROLL</span>
+          <span>Zoom</span>
+        </div>
+
+        <div class="control-hint">
+          <span>CLICK MODEL</span>
+          <span>Select surface</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <label>SELECTED SURFACE</label>
+
+        <div class="selected-surface" id="surfaceDisplay">
+          No surface selected
+        </div>
+      </div>
+
+      <div class="section">
+        <label>TEST NOTES</label>
+
+        <p class="note">
+          Experimental visual platform. Surface selection
+          and marker placement are prototype features.
+        </p>
+      </div>
+
+    </aside>
+
+    <!-- CENTRAL VIEWPORT -->
+    <section class="viewport-panel">
+
+      <div class="viewport-top">
+        <div class="viewport-title">
+          <span class="live-indicator"></span>
+          <span>TEST RANGE / VIEW 01</span>
+        </div>
+
+        <div class="view-badge">3D VIEW</div>
+      </div>
+
+      <div id="viewport">
+        <div id="loadingMessage">INITIALIZING 3D ENGINE...</div>
+      </div>
+
+      <div class="viewport-overlay">
+        <div class="overlay-label">
+          <small>PLATFORM ID</small>
+          <strong>AL-01</strong>
+        </div>
+
+        <div class="overlay-label">
+          <small>ENVIRONMENT</small>
+          <strong>TEST RANGE</strong>
+        </div>
+      </div>
+
+      <div class="viewport-bottom">
+        <span>INTERACTIVE MODEL</span>
+        <span id="coordinateDisplay">SURFACE: NONE</span>
+      </div>
+
+    </section>
+
+    <!-- RIGHT PANEL -->
+    <aside class="panel right-panel">
+
+      <div class="panel-heading">
+        <span>TEST CONTROL</span>
+        <span class="panel-number">02</span>
+      </div>
+
+      <div class="section">
+        <label>TEST SESSION</label>
+
+        <div class="session-card">
+          <div class="session-icon">◈</div>
+          <div>
+            <strong>Surface inspection</strong>
+            <small>Interactive model mode</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <label>TEST POINT</label>
+
+        <div class="data-row">
+          <span>Selected region</span>
+          <span id="testPoint">None</span>
+        </div>
+
+        <div class="data-row">
+          <span>Selection status</span>
+          <span id="selectionStatus">Waiting</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <label>VISUAL TEST</label>
+
+        <button class="action-button" id="impactButton">
+          ◈ PLACE TEST MARKER
+        </button>
+
+        <button class="secondary-button" id="clearButton">
+          CLEAR MARKERS
+        </button>
+      </div>
+
+      <div class="section">
+        <label>SESSION LOG</label>
+
+        <div id="log" class="log">
+          <div class="log-entry">
+            <span class="log-time">SYSTEM</span>
+            <span>Test environment initialized.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <label>SESSION STATUS</label>
+
+        <div class="status-box">
+          <span class="status-dot"></span>
+          <span id="sessionStatus">Awaiting interaction</span>
+        </div>
+      </div>
+
+    </aside>
+
+  </main>
+
+  <footer class="footer">
+    <span>
+      ARMOR LAB <span class="muted">/ DEVELOPMENT BUILD 0.1</span>
+    </span>
+
+    <span>
+      3D ENGINE <span class="green" id="engineStatus">LOADING</span>
+    </span>
+  </footer>
+
+</div>
+
+<script type="module" src="./script.js"></script>
 </body>
 </html>
